@@ -1,0 +1,7 @@
+# Versions used for the runs reported in the paper (CPU-only torch build).
+# scipy is required by open_set_eval_v2.py (Weibull tail fitting).
+torch==2.15.0
+numpy==2.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
