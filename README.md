@@ -43,8 +43,8 @@ corrected encoder, and are included here as documented negative results.
 | `diag_pool_bc.py` | Follow-up that re-runs arms B and C only and merges them into the same results file. |
 | `openset_train.py` | Negative result v3: open-set-aware retraining from scratch (SupCon + pseudo-unknown hinge, λ = 1.0, 2,000 episodes). Moved the targeted geometry but degraded everything else. |
 | `finetune_v4.py` | Negative result v4: two-stage fine-tune of the frozen corrected encoder at small λ ({0.05, 0.1, 0.25}), predeclared selection on validation pools. Did not beat the frozen encoder. |
-| `original/msclx_notebook.py` | **The ORIGINAL thesis simulation code, untouched.** This is the code the paper audits. It is included deliberately: the audit's findings are about this code, and the corrections in `msclx_corrected.py` are defined as deviations from it. |
-| `results/` | The write-ups behind the paper's tables: `diagnosis.md` (the audit), `corrected_run_results.md` (confirmatory arms, held-out closed-set, v1 open-set), `open_set_v2_results.md` (rejection-rule study), `open_set_v3_results.md` / `open_set_v4_results.md` (the two negative results). |
+| `msclx_notebook.py` | **The ORIGINAL thesis simulation code, untouched.** This is the code the paper audits. It is included deliberately: the audit's findings are about this code, and the corrections in `msclx_corrected.py` are defined as deviations from it. |
+| `diagnosis.md`, `corrected_run_results.md`, `open_set_v2_results.md`, `open_set_v3_results.md`, `open_set_v4_results.md` | The write-ups behind the paper's tables: `diagnosis.md` (the audit), `corrected_run_results.md` (confirmatory arms, held-out closed-set, v1 open-set), `open_set_v2_results.md` (rejection-rule study), `open_set_v3_results.md` / `open_set_v4_results.md` (the two negative results). |
 | `requirements.txt` | Library versions used for the reported runs. |
 
 No dataset files are included or needed: all data is synthetic and generated
@@ -59,10 +59,10 @@ pip install -r requirements.txt
 
 **Important — flat layout:** the scripts import each other as siblings and
 `open_set_eval.py` loads the original notebook code by file path, so before
-running anything, place the original code next to the scripts:
+running anything, the original code already sits next to the scripts:
 
 ```bash
-cp original/msclx_notebook.py .
+ls msclx_notebook.py   # already in place, no copy needed
 ```
 
 (Run all commands from the repository root.)
@@ -105,7 +105,7 @@ accuracy); test episodes are scored exactly once per configuration.
 ## Simulation corrections vs the original code
 
 Each correction is documented in the header of `msclx_corrected.py` and
-motivated in `results/diagnosis.md`:
+motivated in `diagnosis.md`:
 
 1. **Multipath delays in symbols.** The original delays (specified for a
    200 kHz waveform) landed at symbol offsets 0/50/100/200/350 on a
